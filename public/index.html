@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入品牌指南中的 Misans 字体，这里使用一个可靠的 CDN 或者系统备用 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Normal.min.css">
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="header-top">
+                <div class="logo-area">
+                    <div class="logo-icon"></div>
+                    <h1>科技脉搏 (Tech Pulse)</h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link active">科技前沿</a>
+                    <a href="favorites.html" class="nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                            </path>
+                        </svg>
+                        我的收藏 (<span id="fav-count">0</span>)
+                    </a>
+                </nav>
+            </div>
+            <p class="subtitle">获取过去 24 小时内的前沿技术资讯</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <span class="status-indicator">
+                    <span class="dot live"></span> 实时数据流
+                </span>
+                <button id="refresh-btn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    刷新数据
+                </button>
+            </div>
+
+            <div id="articles-grid" class="articles-grid">
+                <!-- Data will be injected here via JS -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>正在拉取最新情报...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
